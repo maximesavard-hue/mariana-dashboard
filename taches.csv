@@ -8,13 +8,13 @@
 1;Balcon 2e;Pre-Prod;Action;Prendre Couleur du mortier ;Fait;JD;;22-6-2026;22-6-2026;;;;;;
 1;Balcon 2e;Pre-Prod;Action;réparé trailer Max;Fait;max;;22-6-2026;23-6-2026;;;1;;;
 1;Balcon 2e;Pre-Prod;Action;Aller chercher les Echaffaudages;Fait;Max;;22-6-2026;23-6-2026;Reparé trailer;;0,5;;;
-1;Metal;Réalisation;Action;Assemblage Structure Acier;En cours;JD+Yves;;6-7-2026;24-7-2026;;;;;;
+1;Metal;Réalisation;Action;Assemblage Structure Acier;Fait;JD+Yves;;6-7-2026;24-7-2026;;;;;;
 1;Metal;Réalisation;Action;Galvanisation — Corbec Colonne 2e;Fait;JD+Yves;;6-7-2026;24-7-2026;Lead time à confirmer;;0,5;;Corbec;Galvanise le jour meme et on repart avec ? Donc le livreur attends la bas le temps du process ou doit aller rechercher
 1;Metal;Pre-Prod;achat;Commander acier — Acier Picard;Fait;JD;6-7-2026;9-7-2026;9-7-2026;;;;;Acier Picard;
 1;Metal;Réalisation;action;Couper Acier avec Liste de coupe;Fait;JD+Yves;;6-7-2026;24-7-2026;;;;;;
 1;Metal;Pre-Prod;action;Ajustement de la liste de coupe;Fait;JD;;6-7-2026;24-7-2026;;;;;;
 1;Metal;Réalisation;Logistique;Corbec a Mariana colonne 2e;Fait;JD;;17-7-2026;17-7-2026;;;;;;
-1;Metal;Réalisation;Logistique;CORBEC a MARIANA — Corbec Escalier et Gardes;À faire;JD + Yves + Max;;29-7-2026;31-8-2026;;;;;;
+1;Metal;Réalisation;Logistique;CORBEC a MARIANA — Corbec Escalier et Gardes;Fait;JD + Yves + Max;;29-7-2026;31-8-2026;;;;;;
 1;Metal;Réalisation;Logistique;Chez JD a CORBEC — Corbec Escalier et Gardes;Fait;JD + Yves + Max;;29-7-2026;31-8-2026;;;;;;
 1;Metal;Réalisation;Action;Galvanisation — Corbec Escalier et Gardes;Fait;JD + Yves + Max;;29-7-2026;31-8-2026;;;;;;
 1;Metal;Réalisation;Logistique;Chez JD a Corbec - Colonne 2e;Fait;Max;27-7-2026;13-7-2026;13-7-2026;Trailer;;;;;
@@ -33,7 +33,7 @@
 2;Balcon 2e;Pre-Prod;Achat;Mortier Blanc;Fait;JD + Yves + Max;27-7-2026;;;;;1;;Maconnex;
 2;Balcon 2e;Pre-Prod;Achat;Lame grinder;Fait;JD + Yves + Max;27-7-2026;;;;;1;;Canadian tire;
 2;Balcon 2e;Pre-Prod;Achat;Sonotube;Fait;JD + Yves + Max;27-7-2026;;;;;1;"6""";Canac;
-2;Balcon 2e;Pre-Prod;Achat;3/4 net;À faire;JD + Yves + Max;27-7-2026;;;;;1;;Canac;
+2;Balcon 2e;Pre-Prod;Achat;3/4 net;Fait;JD + Yves + Max;27-7-2026;;;;;1;;Canac;
 2;Balcon 2e;Pre-Prod;Achat;Boite de clou;Fait;JD + Yves + Max;27-7-2026;;;;;1;barre pour fusil;Canac;
 2;Balcon 2e;Pre-Prod;Achat;2x10 8';Fait;JD + Yves + Max;27-7-2026;;;;;9;Solive balcon 2e;Canac;
 2;Balcon 2e;Pre-Prod;Achat;2x10 12';Fait;JD + Yves + Max;27-7-2026;;;;;3;Solive de rive et entretoise;Canac;
@@ -66,11 +66,13 @@
 5;Finitions;Finitions;Action;Installation clôtures métalliques galvanisées;Fait;JD + Jeff;;13-8-2026;28-8-2026;;;;;;
 5;Finitions;Finitions;Action;Installation marches (21 marches — 2x10);Fait;JD + Yves + +1;;13-8-2026;28-8-2026;;;;;;
 5;Finitions ;Finitions;Action;Mur intimité (1x6);Fait;JD + Yves + +1;;13-8-2026;28-8-2026;;;;;;
-5;Finitions;Pre-Prod;Achat;Soffite + J;À faire;JD + Yves + Max;À Valider;;;Valider couleur avant commande;;;Valider couleur;canac;
-5;Finitions;Pre-Prod;Achat;Silicone + calfeutrage;À faire;JD + Yves + Max;À Valider;;;Valider couleur;;;;canac;
-5;Finitions;Pre-Prod;Achat;1x3 12' pour RDC;À faire;JD + Yves + Max;À Valider;;;;;18;;canac;
+5;Finitions;Pre-Prod;Achat;Soffite + J;Fait;JD + Yves + Max;À Valider;;;Valider couleur avant commande;;;Valider couleur;canac;
+5;Finitions;Pre-Prod;Achat;Silicone + calfeutrage;Fait;JD + Yves + Max;À Valider;;;Valider couleur;;;;canac;
+5;Finitions;Pre-Prod;Achat;1x3 12' pour RDC;Fait;JD + Yves + Max;À Valider;;;;;18;;canac;
 5;Finitions;Pre-Prod;Achat;tire fond 2 1/2;Fait;JD + Yves + Max;À Valider;;;;;56;;canac;
 5;Finitions;Pre-Prod;Achat;vis de couleur;Fait;JD + Yves + Max;À Valider;;;;;700;;canac;
+5;Finitions;Finitions;Action;Installer poutre dans garage;À faire;Max;;;;;;;;;
+5;Finitions;Finitions;Action;Dump vieille porte Garage;À faire;MAX;;;;;;;;;
 5;Finitions;Pre-Prod;Location;Plieuse;Annulé;JD + Yves + Max;À Valider;;;;;;;Simplex;Pourquoi ? 
 5;Finitions;Pre-Prod;Location;Coupeuse Alu;Annulé;JD + Yves + Max;À Valider;;;;;;;Simplex;Pourquoi?
 5;Finitions;Pre-prod;Achat;allu;Annulé;;À Valider;;;;;1;à voir la couleur;;De quoi on parle ?
