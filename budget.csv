@@ -1,12 +1,12 @@
 ﻿Depense Reel; Montant ;Qui;Paiement;mode;Note
-Hrs Yves; 3 324,97  $ ;Yves;Non Payé;Cash;Reçu: 2 000 $ (1/3 du 6 000 $ cash du 31 juil.) + 2 650 $ (part des 11 650 $ remis le 4 sept. et répartis le 5: JD 7 380 $, Yves 2 650 $, Max 1 620 $). Ces 2 650 $ ont d'abord couvert 1 899,97 $ de dépenses (Lab St-Antoine), puis 750,03 $ sur les heures.
-Hrs Maxime (jusqu'au 22 sept. 2026); 1 022,06  $ ;Max;Non Payé;Cash;Reçu: 2 000 $ (1/3 du 6 000 $ cash du 31 juil.) + 1 620 $ (part des 11 650 $ du 4 sept.) + crédit membrane 74,69 $ = 3 694,69 $. Détail des heures: onglet Hrs MS.
+Hrs Yves; 3 324,97  $ ;Yves;Non Payé;Cash;Reçu 4 650 $: 2 000 $ + 2 650 $ (voir Paiements). Les 2 650 $ ont d'abord couvert 1 899,97 $ de dépenses (Lab St-Antoine), puis 750,03 $ sur les heures.
+Hrs Maxime (jusqu'au 22 sept. 2026); 1 022,06  $ ;Max;Non Payé;Cash;Reçu 3 694,69 $: 2 000 $ + 1 620 $ + crédit membrane 74,69 $ (voir Paiements). Détail des heures: onglet Hrs MS.
 Tarière portative; 98,56  $ ;Mariana;Non Payé;Depense;2026-07-27 Facture 210028
 Rapport Depense (ER-00236); 513,91  $ ;Max;Non Payé;Cash;
 Simplex facture 212653; 149,10  $ ;Mariana;Non Payé;Depense;
 Simplex facture 212655; 115,07  $ ;Mariana;Non Payé;Depense;
-hrs marc; 1 863,75  $ ;Marc;Payé;Cash;Payé: 1 850 $ cash le 7 août. Fibre de verre.
-Hrs & Depense JD (regle au 2026-09-20); 14 615,57  $ ;JD;Payé;Cash;Reçu de Mariana: 2 794,44 $ (10 juil.), 6 000 $ le 31 juil. (répartis 2 000 $ chacun), 7 380 $ (part des 11 650 $ du 4 sept.), 3 950 $ (20 sept.). Rapport du 19 sept.: 14 370,94 $ + 244,63 $ du paiement du 20 sept.
+hrs marc; 1 863,75  $ ;Marc;Payé;Cash;Fibre de verre
+Hrs & Depense JD (regle au 2026-09-20); 14 615,57  $ ;JD;Payé;Cash;Rapport du 19 sept. = 14 370,94 $ + 244,63 $ du paiement du 20 sept. (voir Paiements)
 Beton sur mesure; 1 508,47  $ ;JD;Payé;Depense;
 Truel Magnesie (simplex); 53,07  $ ;MFI;Payé;Depense;paiement de facture MF-000003 101.40$
 Tapeuse 19 po (Simplex); 48,32  $ ;MFI;Payé;Depense;paiement de facture MF-000003 101.40$

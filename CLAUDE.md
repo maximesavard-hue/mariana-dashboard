@@ -15,6 +15,7 @@ Pas de build, pas de dépendances, pas de tests, pas de lint. Site statique:
 - `index.html` — toute l'app (HTML + CSS + JS inline dans un seul fichier, ~45 Ko).
 - `taches.csv` — tâches du chantier (source de vérité pour les sections Tâches et Achats).
 - `budget.csv` — dépenses réelles (source de vérité pour la section Budget).
+- `paiements.csv` — paiements reçus de Mariana (cash et Interac), source de la section « Paiements reçus de Mariana ». Colonnes: `Date` (aaaa-mm-jj); `Montant`; `Reçu par`; `Mode`; `Répartition` (note libre). Vient de l'onglet `Paiements` de l'Excel master. Pas de point-virgule ni de guillemets dans les notes.
 - `Archive/` — copies de sauvegarde des deux CSV (format de dates différent, voir plus bas). Ne pas lire comme source active.
 
 Au chargement, `init()` dans `index.html` fait un `fetch('taches.csv?v=<Date.now()>')` et `fetch('budget.csv?v=...')` (cache-busting), parse avec `parseCSV()` puis rend les sections dans le DOM. **Le dashboard doit donc être servi via HTTP** (ouvrir `index.html` en `file://` bloque `fetch`).

@@ -222,8 +222,14 @@ footer { text-align: center; padding: 20px; font-size: 11px; color: var(--ink-mu
         <div class="budget-amt-l">Reste disponible</div>
       </div>
     </div>
-    <div class="budget-note" style="margin-bottom:12px">Dépenses au <strong>3 décembre 2026</strong><br>Paiements cash reçus de Mariana: <strong>26 244,44 $</strong>. JD 2 794,44 $ (10 juil.), 6 000 $ (31 juil., répartis 2 000 $ chacun entre Max, Yves et JD) et 3 950 $ (20 sept.); Max 11 650 $ (4 sept., répartis le 5: JD 7 380 $, Yves 2 650 $, Max 1 620 $); Marc 1 850 $ (7 août). Virements Interac: 101,40 $ (9 août, Simplex) et 590,14 $ (2 sept., ER-00230).</div>
+    <div class="budget-note" style="margin-bottom:12px">Dépenses au <strong>3 décembre 2026</strong></div>
     <div id="depenseDetail"></div>
+  </div>
+
+  <!-- PAIEMENTS REÇUS -->
+  <div class="sec-head" style="margin-top:24px">Paiements reçus de Mariana</div>
+  <div class="budget-card">
+    <div id="paiementsDetail"></div>
   </div>
 </div>
 
@@ -264,7 +270,8 @@ function parseCSV(text) {
     'datefin':'fin','fin':'fin','qty':'qty','note':'note',
     'fournisseurs':'fournisseur','fournisseur':'fournisseur',
     'desc':'desc','depense':'desc','depensreel':'desc','depensereeel':'desc',
-    'montant':'montant','qui':'qui','paiement':'paiement','mode':'mode'
+    'montant':'montant','qui':'qui','paiement':'paiement','mode':'mode',
+    'date':'date','recupar':'recu','repartition':'repartition'
   };
   const headers = lines[0].split(delim).map(h => {
     const norm = h.trim().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,'');
@@ -297,8 +304,8 @@ function fmtDate(s) {
     const d = excelSerialToDate(Number(s));
     return d ? `${d.getUTCDate()} ${MOIS[d.getUTCMonth()]}` : s;
   }
-  const d = new Date(s); if (isNaN(d)) return s;
-  return `${d.getDate()} ${MOIS[d.getMonth()]}`;
+  const d = parseDate(s); if (!d) return s;
+  return `${d.getUTCDate()} ${MOIS[d.getUTCMonth()]}`;
 }
 function parseDate(s) {
   if (!s || s === 'À Valider') return null;
@@ -649,6 +656,45 @@ async function init() {
         }).join('')}`;
     }
   }, 300);
+
+  // ── Paiements reçus de Mariana (paiements.csv) ──
+  try {
+    const pr = await fetch('paiements.csv?v=' + v);
+    const box = document.getElementById('paiementsDetail');
+    if (pr.ok && box) {
+      const f = n => n.toLocaleString('fr-CA',{minimumFractionDigits:2,maximumFractionDigits:2});
+      const toNum = s => { const n = parseFloat(String(s||'').replace(/[$\s]/g,'').replace(',','.')); return isNaN(n) ? 0 : n; };
+      const fmtD = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s||''); return m ? `${+m[3]} ${MOIS[+m[2]-1]} ${m[1]}` : (s||''); };
+      const PAIEMENTS = parseCSV(await pr.text())
+        .map(p => ({ date:(p.date||'').trim(), montant:toNum(p.montant), recu:(p.recu||'').trim(), mode:(p.mode||'').trim(), rep:(p.repartition||'').trim() }))
+        .filter(p => p.date);
+      if (PAIEMENTS.length) {
+        const isCash = p => p.mode.toLowerCase().includes('cash');
+        const totCash = PAIEMENTS.filter(isCash).reduce((s,p) => s + p.montant, 0);
+        const totAutre = PAIEMENTS.filter(p => !isCash(p)).reduce((s,p) => s + p.montant, 0);
+        const tile = (val, label, color) => `<div style="background:var(--canvas);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;text-align:center;">
+            <div style="font-size:15px;font-weight:700;color:${color};font-family:'DM Mono',monospace">${f(val)} $</div>
+            <div style="font-size:10px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.07em;margin-top:2px">${label}</div>
+          </div>`;
+        const th = (t, extra='') => `<span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-muted);${extra}">${t}</span>`;
+        box.innerHTML = `
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:14px;">
+            ${tile(totCash, 'Cash', 'var(--green)')}
+            ${tile(totAutre, 'Virements Interac', 'var(--blue)')}
+            ${tile(totCash + totAutre, 'Total reçu', 'var(--ink)')}
+          </div>
+          <div style="display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;padding:6px 0;border-bottom:2px solid var(--rule);margin-bottom:2px;">
+            ${th('Date')}${th('Reçu par')}${th('Mode')}${th('Montant','text-align:right')}
+          </div>
+          ${PAIEMENTS.map(p => `<div style="display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule);font-size:13px;">
+            <span style="color:var(--ink-muted);font-size:12px;white-space:nowrap">${fmtD(p.date)}</span>
+            <span style="color:var(--ink-soft)">${p.recu || '—'}${p.rep ? `<span style="display:block;font-size:11px;color:var(--ink-muted);font-style:italic;margin-top:2px">${p.rep}</span>` : ''}</span>
+            <span style="display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:600;background:var(--canvas);border:1px solid var(--rule);color:var(--ink-soft)">${p.mode || '—'}</span>
+            <span style="font-family:'DM Mono',monospace;font-weight:700;font-size:14px;color:var(--ink);text-align:right">${f(p.montant)} $</span>
+          </div>`).join('')}`;
+      }
+    }
+  } catch (e) { console.warn('paiements.csv indisponible', e); }
 }
 
 init();
